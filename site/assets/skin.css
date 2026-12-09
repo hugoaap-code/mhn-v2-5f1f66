@@ -1,0 +1,145 @@
+/* Site v2 skin: the V3 visual over each page's own markup. Specificity via #v2-main so the live page CSS stays intact underneath.
+   Blue = clickable. Green = fit/status only. Rounded cards, pill buttons, soft tints. Text is never changed here. */
+#v2-main{--v2-ink:#0B0B0C;--v2-blue:#125FE3;--v2-blue-d:#0D47B0;--v2-tint:#EAF1FD;--v2-tint2:#F5F8FE;--v2-green:#15803D;--v2-green-t:#E7F6EC;--v2-gray:#F4F5F7;--v2-line:#E3E6EB;--v2-muted:#5B6270}
+#v2-main{overflow-x:clip}
+
+/* ---------- buttons (roles set by v2.js from the live look) */
+#v2-main .v2-b{border-radius:999px!important;transition:transform .15s,box-shadow .15s,background-color .15s,color .15s,border-color .15s!important;text-decoration:none!important;cursor:pointer}
+#v2-main .v2-b1{background:var(--v2-blue)!important;border-color:var(--v2-blue)!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(18,95,227,.65)!important}
+#v2-main .v2-b1:hover,#v2-main .v2-b1:focus-visible{background:var(--v2-blue-d)!important;border-color:var(--v2-blue-d)!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(18,95,227,.75)!important}
+#v2-main .v2-b1[disabled]{background:#9DB8EC!important;border-color:#9DB8EC!important;box-shadow:none!important;transform:none}
+#v2-main .v2-b2{background:#fff!important;border:2px solid var(--v2-ink)!important;color:var(--v2-ink)!important}
+#v2-main .v2-b2:hover,#v2-main .v2-b2:focus-visible{background:var(--v2-ink)!important;color:#fff!important;transform:translateY(-2px)}
+#v2-main .v2-b3{background:#fff!important;border-color:#fff!important;color:var(--v2-blue)!important}
+#v2-main .v2-b3:hover,#v2-main .v2-b3:focus-visible{background:var(--v2-tint)!important;color:var(--v2-blue-d)!important;transform:translateY(-2px)}
+#v2-main .v2-b4{background:transparent!important;border:2px solid rgba(255,255,255,.6)!important;color:#fff!important}
+#v2-main .v2-b4:hover,#v2-main .v2-b4:focus-visible{background:#fff!important;color:var(--v2-ink)!important}
+#v2-main .v2-arrow::after{content:"";display:inline-block;width:18px;height:18px;margin-left:10px;vertical-align:-3px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
+#v2-main .v2-arrow:hover::after{transform:translateX(4px)}
+
+/* text links */
+#v2-main .tlink,#v2-main .mtb-link,#v2-main .reading-action,#v2-main .row .pr a{color:var(--v2-blue)!important;border-bottom-color:var(--v2-blue)!important;text-decoration-color:var(--v2-blue)!important}
+#v2-main .tlink:hover{color:var(--v2-blue-d)!important}
+#v2-main p a:not(.v2-b),#v2-main li a:not(.v2-b),#v2-main .doc a{color:var(--v2-blue)}
+
+/* ---------- type accents */
+#v2-main .eyebrow,#v2-main .eb,#v2-main .section-label,#v2-main .h1-eyebrow,#v2-main .kicker,#v2-main .mbl-hero .eyebrow{color:var(--v2-blue)!important;letter-spacing:.1em;text-transform:uppercase;font-size:13px!important;font-weight:800!important}
+#v2-main .v2-hl{color:var(--v2-blue);position:relative;white-space:nowrap;z-index:0}
+#v2-main .v2-hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:#BFD3FA;z-index:-1;transform-origin:left;animation:v2grow 1s .3s both}
+@keyframes v2grow{from{transform:scaleX(0)}}
+#v2-main .num,#v2-main .crit .n,#v2-main .chapter-year{color:var(--v2-blue)!important}
+#v2-main .sec-head h2::after,#v2-main .close h2::after{content:none}
+
+/* ---------- heroes: soft blue glow instead of the hard black rule */
+#v2-main .hero,#v2-main .mbc-hero,#v2-main .mpc-hero,#v2-main .mrc-hero,#v2-main .mbl-hero,#v2-main .fnh,#v2-main .mlg .hero{border-bottom:0!important;position:relative;isolation:isolate}
+#v2-main .hero::before,#v2-main .mbc-hero::before,#v2-main .mpc-hero::before,#v2-main .mrc-hero::before,#v2-main .mbl-hero::before,#v2-main .fnh::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;pointer-events:none;
+ background:radial-gradient(800px 460px at 82% 0%,#DDE8FD 0,rgba(221,232,253,0) 70%),radial-gradient(600px 400px at 0% 100%,#F1F5FE 0,rgba(241,245,254,0) 70%)}
+
+/* ---------- sections: no black rules, alternating soft bands (full bleed) */
+#v2-main .sec{border-bottom:0!important;border-top:0!important}
+#v2-main .sec:nth-of-type(even):not(.v2-darkcard){background:var(--v2-tint2);box-shadow:0 0 0 100vmax var(--v2-tint2);clip-path:inset(0 -100vmax)}
+#v2-main .rows,#v2-main .three,#v2-main .ideal,#v2-main .crits{border-top:0!important}
+
+/* ---------- cards */
+#v2-main .three{gap:20px!important}
+#v2-main .three>div,#v2-main .crit,#v2-main .msv .row,#v2-main .ev,#v2-main .mpc-tier,#v2-main .card:not(.v2-darkcard){background:#fff;border:1px solid var(--v2-line)!important;border-radius:20px!important;padding:28px!important;box-shadow:0 18px 40px -30px rgba(11,11,12,.35);transition:transform .2s,box-shadow .2s,border-color .2s}
+#v2-main .three>div:hover,#v2-main .crit:hover,#v2-main .msv .row:hover,#v2-main .ev:hover{transform:translateY(-3px);border-color:#BFD3FA!important;box-shadow:0 24px 48px -30px rgba(18,95,227,.55)}
+#v2-main .msv .rows{display:grid;gap:14px}
+#v2-main .ideal,#v2-main .crits{gap:18px!important}
+#v2-main .three li::before,#v2-main .notfor .yes li::before{background:var(--v2-blue)!important;border-radius:50%}
+#v2-main .notfor{gap:20px!important}
+#v2-main .notfor .yes,#v2-main .notfor .no{border-radius:20px;padding:30px}
+#v2-main .notfor .yes{background:var(--v2-green-t);border-top:6px solid var(--v2-green)}
+#v2-main .notfor .yes li::before{background:var(--v2-green)!important}
+#v2-main .notfor .no{background:var(--v2-gray);border-top:6px solid #8a8f99}
+#v2-main .notfit{border:0!important;border-top:6px solid #8a8f99!important;background:var(--v2-gray);border-radius:20px}
+#v2-main .v2-darkcard{border-radius:24px!important;background-color:var(--v2-ink)!important}
+#v2-main .close{position:relative}
+
+/* ---------- blog cards (shortcode block on Home/Services/Pricing + /blog) */
+#v2-main .mbr .mbr-eb{color:var(--v2-blue);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+#v2-main .mbr .mbr-all{color:var(--v2-blue)!important;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+#v2-main .mbr .mbr-grid{border-top:0;gap:20px}
+#v2-main .mbr .mbr-card,#v2-main .mbr .mbr-card+.mbr-card{padding:26px!important;border:1px solid var(--v2-line)!important;border-radius:20px;background:#fff;box-shadow:0 18px 40px -30px rgba(11,11,12,.35);transition:transform .2s,box-shadow .2s,border-color .2s}
+#v2-main .mbr .mbr-card:hover{transform:translateY(-4px);border-color:var(--v2-blue)!important;box-shadow:0 24px 48px -28px rgba(18,95,227,.6)}
+#v2-main .mbr .mbr-card:hover b{text-decoration:none}
+#v2-main .mbr .mbr-tp{align-self:flex-start;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v2-tint);color:var(--v2-blue)}
+#v2-main .mbr .mbr-card em{color:var(--v2-blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#v2-main .mbr .mbr-card em::after{content:"\2192";transition:transform .15s}#v2-main .mbr .mbr-card:hover em::after{transform:translateX(4px)}
+@media(max-width:860px){#v2-main .mbr .mbr-card,#v2-main .mbr .mbr-card+.mbr-card{border-top:1px solid var(--v2-line)!important}}
+#v2-main .row .pr a{display:inline-flex;align-items:center;gap:6px;text-decoration:none!important;background:var(--v2-tint);padding:8px 14px;border-radius:999px;font-weight:700}
+#v2-main .row .pr a::after{content:"\2192";transition:transform .15s}#v2-main .row .pr a:hover{background:var(--v2-blue);color:#fff!important}#v2-main .row .pr a:hover::after{transform:translateX(3px)}
+
+/* ---------- closing CTA = black rounded card (V3 "final") */
+#v2-main .close{background:var(--v2-ink)!important;color:#fff!important;border-radius:28px;padding:clamp(48px,6vw,80px) clamp(28px,5vw,72px)!important;margin:clamp(32px,5vw,72px) 0 clamp(56px,7vw,96px)!important;border:0!important}
+#v2-main .close h2,#v2-main .close h3{color:#fff!important}#v2-main .close p{color:#c9ccd3!important}#v2-main .close .v2-hl{color:#7EA8F5}
+
+/* ---------- forms and calculators */
+#v2-main .v2-field{border-radius:12px!important;border:2px solid #CBD2DC!important;transition:border-color .15s,box-shadow .15s}
+#v2-main .v2-field:focus{border-color:var(--v2-blue)!important;box-shadow:0 0 0 4px rgba(18,95,227,.15)!important;outline:none!important}
+#v2-main .opt,#v2-main .opts button,#v2-main .mpc-opt{border-radius:14px!important;border:2px solid var(--v2-line)!important;background:#fff!important;color:var(--v2-ink)!important;transition:border-color .15s,background .15s,transform .15s}
+#v2-main .opt:hover,#v2-main .opts button:hover,#v2-main .mpc-opt:hover{border-color:var(--v2-blue)!important;background:var(--v2-tint)!important;color:var(--v2-ink)!important}
+#v2-main .opt[aria-pressed="true"],#v2-main .opts button[aria-pressed="true"],#v2-main .mpc-opt.on,#v2-main .mpc-opt[aria-pressed="true"],#v2-main .mpc-opt.sel,#v2-main .opt.on,#v2-main .opt.sel{background:var(--v2-blue)!important;border-color:var(--v2-blue)!important;color:#fff!important}
+#v2-main .opt .k{border-radius:8px}
+#v2-main .bar i,#v2-main .prog i,#v2-main .prog .bar>*{background:var(--v2-blue)!important;border-radius:9px}
+#v2-main .mbc .bar,#v2-main .mrc .bar{height:6px!important;border-radius:9px;background:var(--v2-tint)!important;overflow:hidden}
+#v2-main .sheet,#v2-main .calc,#v2-main .chartbox,#v2-main .mpc-panel,#v2-main .form-card,#v2-main .gate{border-radius:24px!important}
+#v2-main .sheet{box-shadow:0 30px 70px -40px rgba(18,95,227,.55)!important}
+#v2-main .verdict,#v2-main .win{border-radius:16px}
+
+/* ---------- side rails (estimate / contact / calculators): one rounded card, dark header flush */
+#v2-main [class$="-rail"]{border:1px solid var(--v2-line)!important;border-radius:24px!important;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px rgba(18,95,227,.5)}
+#v2-main [class$="-rail"] .v2-darkcard,#v2-main [class$="-rail"]>.top{border-radius:0!important}
+#v2-main [class$="-rail"]>.top{background:var(--v2-ink)!important}
+#v2-main .mpc-rail .amt,#v2-main .mpc-rail #total{color:#fff}
+#v2-main .v2-box{border:1px solid var(--v2-line)!important;border-radius:20px!important;box-shadow:0 18px 40px -30px rgba(11,11,12,.35)}
+
+/* ---------- step tabs (pricing) */
+#v2-main .mpc-steps{border-bottom:0!important;gap:8px!important;flex-wrap:wrap;background:var(--v2-gray);padding:6px;border-radius:999px;display:inline-flex!important}
+#v2-main .mpc-steps button{margin:0!important;padding:10px 16px!important;border:0!important;border-radius:999px;color:var(--v2-muted)!important;background:transparent!important}
+#v2-main .mpc-steps button:hover{color:var(--v2-blue)!important}
+#v2-main .mpc-steps button[aria-current="step"]{background:var(--v2-blue)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(18,95,227,.7)}
+#v2-main .mpc-steps button.done{color:var(--v2-ink)!important;background:#fff!important}
+#v2-main .mpc-tier{border-radius:18px!important;border:2px solid var(--v2-line)!important}
+#v2-main .mpc-tier[aria-pressed="true"]{border-color:var(--v2-blue)!important;background:var(--v2-tint)!important;box-shadow:0 14px 30px -20px rgba(18,95,227,.6)}
+#v2-main .mpc-plan li::before,#v2-main .mpc-plan li::marker{background:var(--v2-blue);border-radius:50%}
+
+/* ---------- Elementor native widgets (About page) */
+#v2-main .elementor-button.v2-arrow{display:inline-flex!important;align-items:center}
+#v2-main .elementor-widget-image img{border-radius:20px}
+#v2-main .elementor-divider-separator{border-color:var(--v2-line)!important}
+
+/* ---------- small black elements */
+#v2-main .v2-badge{background:var(--v2-blue)!important;color:#fff!important;border-radius:8px!important}
+#v2-main .v2-pill{border-radius:999px!important;padding-left:14px!important;padding-right:14px!important}
+
+/* ---------- calculators: segmented toggle, input boxes, numbered legends */
+#v2-main .track{border:0!important;background:var(--v2-gray);padding:5px;border-radius:999px;gap:4px}
+#v2-main .track button{border:0!important;border-radius:999px!important;background:transparent!important;color:var(--v2-muted)!important}
+#v2-main .track button+button{border-left:0!important}
+#v2-main .track button:hover{color:var(--v2-blue)!important}
+#v2-main .track button[aria-pressed="true"]{background:var(--v2-blue)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(18,95,227,.7)}
+#v2-main .calc .box,#v2-main .yp .box{border-radius:12px!important;border-color:#CBD2DC!important;transition:border-color .15s,box-shadow .15s}
+#v2-main .calc .box:focus-within,#v2-main .yp .box:focus-within{border-color:var(--v2-blue)!important;box-shadow:0 0 0 4px rgba(18,95,227,.15)}
+#v2-main .steps .n,#v2-main .yp .steps b:first-child{color:var(--v2-blue)}
+
+/* ---------- blog index */
+#v2-main .mbl-start{border-radius:24px;overflow:hidden}
+#v2-main .mbl-start a{border-radius:14px;transition:background .15s}#v2-main .mbl-start a:hover{background:#1d1f24}
+#v2-main .mbl-start i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--v2-blue);color:#fff;font-style:normal;flex:none}
+#v2-main .mb-topics a{border-radius:999px!important;border:2px solid var(--v2-line)!important;background:#fff!important;color:var(--v2-ink)!important;transition:border-color .15s,background .15s}
+#v2-main .mb-topics a:hover{border-color:var(--v2-blue)!important;color:var(--v2-blue)!important}
+#v2-main .mb-topics a[aria-current]{background:var(--v2-blue)!important;border-color:var(--v2-blue)!important;color:#fff!important}
+#v2-main .mb-topics a[aria-current] span{color:#fff!important}
+#v2-main .elementor-post__read-more{color:var(--v2-blue)!important;text-decoration:none!important;border-bottom:2px solid currentColor;display:inline-flex!important;align-items:center;gap:6px}
+#v2-main .elementor-post__read-more::after{content:"\2192";transition:transform .15s}#v2-main .elementor-post:hover .elementor-post__read-more::after{transform:translateX(4px)}
+#v2-main .elementor-post{transition:background .2s}#v2-main .elementor-post:hover{background:var(--v2-tint2)}
+#v2-main .elementor-post__title a:hover{color:var(--v2-blue)!important}
+
+/* ---------- reveal motion */
+#v2-main .v2-rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+#v2-main .v2-rv.v2-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#v2-main *{animation:none!important;transition:none!important}#v2-main .v2-rv{opacity:1;transform:none}}
+#v2-main .badges .badge,#v2-main .mcf .badge{border-radius:999px!important;background:var(--v2-tint)!important;border:0!important;color:var(--v2-blue-d)!important}
